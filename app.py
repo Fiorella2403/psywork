@@ -42,15 +42,15 @@ def init_db():
     """)
     # Demo users
     try:
-        c.execute("INSERT INTO usuarios VALUES (NULL,'ana','1234','colaborador','Ventas')")
-        c.execute("INSERT INTO usuarios VALUES (NULL,'carlos','1234','colaborador','Tecnología')")
-        c.execute("INSERT INTO usuarios VALUES (NULL,'lucia','1234','colaborador','Marketing')")
-        c.execute("INSERT INTO usuarios VALUES (NULL,'pedro','1234','colaborador','Operaciones')")
+        c.execute("INSERT INTO usuarios VALUES (NULL,'fiorella','1234','colaborador','Equipo')")
+        c.execute("INSERT INTO usuarios VALUES (NULL,'isabella','1234','colaborador','Equipo')")
+        c.execute("INSERT INTO usuarios VALUES (NULL,'diana','1234','colaborador','Equipo')")
+        c.execute("INSERT INTO usuarios VALUES (NULL,'danayra','1234','colaborador','Equipo')")
         c.execute("INSERT INTO usuarios VALUES (NULL,'rrhh','admin','rrhh','Recursos Humanos')")
         # Demo check-ins
-        areas = ['Ventas','Tecnología','Marketing','Operaciones']
+        areas = ['Equipo']
         emojis = ['😊','😐','😟','😴','😤']
-        users = ['ana','carlos','lucia','pedro']
+        users = ['fiorella','isabella','diana','danayra']
         for i in range(30):
             d = f"2025-0{random.randint(1,6)}-{random.randint(1,28):02d}"
             c.execute("INSERT INTO checkins VALUES (NULL,?,?,?,?,?,?,?,?)", (
@@ -176,7 +176,7 @@ if not st.session_state.logueado:
                 st.rerun()
             else:
                 st.error("Usuario o contraseña incorrectos.")
-        st.caption("**Usuarios demo:** ana / carlos / lucia / pedro · contraseña: `1234`")
+        st.caption("**Usuarios:** fiorella / isabella / diana / danayra · contraseña: `1234`")
         st.caption("**RR.HH.:** rrhh · contraseña: `admin`")
     st.stop()
 
